@@ -11,3 +11,37 @@ build/
 spoti_stream.egg-info/
 songs/
 videos/
+# Secrets and local config
+.env
+.env.*
+cookies.txt
+*.cookies
+.claude/settings.local.json
+
+# Virtual envs and caches
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+
+# Packaging
+*.egg
+.eggs/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Downloaded media
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.mkv
+*.part
+*.ytdl
