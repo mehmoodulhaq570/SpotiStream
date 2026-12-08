@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-1.4.0-blue)](https://pypi.org/project/spoti-stream/)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue)](https://pypi.org/project/spoti-stream/)
 [![Package](https://img.shields.io/badge/package-spoti--stream-blue)](https://pypi.org/project/spoti-stream/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE.txt)
@@ -7,7 +7,7 @@
 
 SpotiStream is an interactive Python command-line application for finding and downloading audio or video from YouTube. It can build a download list from a Spotify playlist, a YouTube URL or search, a CSV/TXT file, or manually entered song and artist names.
 
-Current release: [SpotiStream 1.4.0 on PyPI](https://pypi.org/project/spoti-stream/1.4.0/) — released September 16, 2026.
+Current release: [SpotiStream 1.5.0 on PyPI](https://pypi.org/project/spoti-stream/1.5.0/) — released December 8, 2026.
 
 > [!IMPORTANT]
 > Spotify is used only to read playlist metadata. Downloadable media is located through YouTube. Only download content when you have permission, and follow the terms and laws that apply to you.
@@ -45,7 +45,7 @@ The Python dependencies include Spotipy, yt-dlp with its EJS support, imageio-ff
 python -m pip install --upgrade spoti-stream
 ```
 
-Version 1.4.0 includes the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
+Version 1.5.0 adds `spotistream update`, an optional browser-cookie retry for YouTube sign-in checks, and a short pause between playlist downloads. It builds on 1.4.0: the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
 
 ### Install the latest source version
 
@@ -253,8 +253,22 @@ The requested quality is a maximum preference, not a guarantee. For example, sel
 Update yt-dlp and its EJS solver together:
 
 ```bash
-python -m pip install -U "yt-dlp[default]"
+spotistream update
 ```
+
+`spotistream doctor` also warns when yt-dlp is behind the latest release.
+
+### "Sign in to confirm you're not a bot"
+
+YouTube sometimes blocks an IP address that sent many requests in a short time. SpotiStream then asks if it should retry with your browser's login. Firefox works best; Chrome and Edge on Windows often lock their cookie files. Your cookies are read on your computer only and are not saved.
+
+To skip the question, set the browser in advance:
+
+```bash
+set SPOTISTREAM_COOKIES_BROWSER=firefox
+```
+
+Playlist downloads pause 1.5 seconds after each download to lower the chance of a block. Change this with `SPOTISTREAM_PAUSE` (seconds). A heavily used signed-in account can also get flagged, so consider a separate account.
 
 Confirm Deno is installed, restart the terminal, and run:
 
@@ -316,7 +330,7 @@ Bug reports and pull requests are welcome through the [GitHub repository](https:
 
 ## Changelog
 
-See the [1.4.0 release notes](CHANGELOG.md#140---2026-09-16) or the complete [CHANGELOG.md](CHANGELOG.md) for the history of notable changes.
+See the [1.5.0 release notes](CHANGELOG.md#150---2026-12-08) or the complete [CHANGELOG.md](CHANGELOG.md) for the history of notable changes.
 
 ## License
 

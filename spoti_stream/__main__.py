@@ -22,6 +22,7 @@ def print_cli_help():
     print("Usage: spotistream [COMMAND]")
     print("\nCommands:")
     print("  doctor    Check Python, yt-dlp, FFmpeg, Deno, and Spotify setup")
+    print("  update    Update yt-dlp to the latest version")
     print("  help      Show this help message")
     print("\nRun without a command to open the interactive menu.")
 
@@ -33,6 +34,9 @@ def main(args=None):
         if command == 'doctor' and len(args) == 1:
             from .diagnostics import run_doctor
             return run_doctor()
+        if command == 'update' and len(args) == 1:
+            from .updater import run_update
+            return run_update()
         if command in ('help', '-h', '--help') and len(args) == 1:
             print_cli_help()
             return 0

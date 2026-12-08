@@ -8,6 +8,7 @@ from importlib import metadata
 from rich.table import Table
 
 from .progress import console
+from .updater import UPDATE_COMMAND, is_outdated, latest_ytdlp_version
 
 
 
@@ -106,6 +107,13 @@ def run_doctor():
         status = "[green]✓[/green]" if ok else "[yellow]![/yellow]"
         table.add_row(status, name, detail, "" if ok else recommendation)
     console.print(table)
+
+    latest_ytdlp = latest_ytdlp_version()
+    if is_outdated(ytdlp_version, latest_ytdlp):
+        console.print(
+            f"\n[yellow]! yt-dlp {ytdlp_version} is behind the latest {latest_ytdlp}. "
+            f"Run: {UPDATE_COMMAND}[/yellow]"
+        )
 
     required = [check for check in checks if check[0] != "Spotify"]
     healthy = all(check[1] for check in required)

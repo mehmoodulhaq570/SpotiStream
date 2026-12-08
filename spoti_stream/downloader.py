@@ -8,6 +8,7 @@ import time
 import imageio_ffmpeg
 import yt_dlp
 
+from .cookies import apply_cookies, ask_cookie_browser
 from .progress import DownloadProgress
 
 
@@ -122,7 +123,7 @@ def build_ydl_options(song_name, artist_name, download_dir, output_name=None, pr
     }
     if progress:
         options['postprocessor_hooks'] = [progress.postprocessor_hook]
-    return options
+    return apply_cookies(options)
 
 
 def get_video_format(quality):
@@ -238,13 +239,13 @@ def get_format_quality_label(video_format):
 
 
 def get_ydl_extract_options(extract_flat=False, noplaylist=False):
-    return {
+    return apply_cookies({
         'quiet': True,
         'no_warnings': True,
         'ignoreerrors': True,
         'extract_flat': extract_flat,
         'noplaylist': noplaylist,
-    }
+    })
 
 
 def is_url(query):
@@ -548,11 +549,34 @@ def build_video_ydl_options(song_name, artist_name, download_dir, quality='best'
     }
     if progress:
         options['postprocessor_hooks'] = [progress.postprocessor_hook]
-    return options
+    return apply_cookies(options)
 
 
 def is_http_403_error(error):
     return 'HTTP Error 403' in str(error) or '403: Forbidden' in str(error)
+
+
+def is_bot_check_error(error):
+    return 'not a bot' in str(error).lower()
+
+
+def get_pause_seconds():
+    try:
+        return max(0.0, float(os.environ.get("SPOTISTREAM_PAUSE", "1.5")))
+    except ValueError:
+        return 1.5
+
+
+def pause_between_downloads(progress):
+    """Wait briefly after a real download so long playlists look less automated."""
+    if progress.current_status == "downloaded":
+        time.sleep(get_pause_seconds())
+
+
+def print_bot_check_hint():
+    print("Tip: YouTube is asking for a sign-in check, usually after many requests in a short time.")
+    print("Wait a while and try again, or run 'spotistream update'.")
+    print("If it keeps happening, sign in to YouTube in your browser; yt-dlp can use its cookies (--cookies-from-browser).")
 
 
 def get_video_retry_formats(selected_format, quality):
@@ -607,6 +631,7 @@ def download_audio(
 
     progress_display = progress or DownloadProgress()
     ydl_opts = build_ydl_options(song_name, artist_name, download_dir, output_name, progress_display)
+    bot_blocked = False
 
     try:
         if progress is None:
@@ -624,13 +649,21 @@ def download_audio(
         return False
     except yt_dlp.utils.DownloadError as e:
         print(f"Download error for {song_name} by {artist_name}: {e}")
+        if is_bot_check_error(e):
+            bot_blocked = True
+            print_bot_check_hint()
         if 'HTTP Error 403' in str(e):
-            print("Tip: update YouTube support with 'python -m pip install -U \"yt-dlp[default]\"' and make sure Deno is installed.")
+            print("Tip: update YouTube support with 'spotistream update' and make sure Deno is installed.")
     except Exception as e:
         print(f"An error occurred while downloading {song_name} by {artist_name}: {e}")
     finally:
         if progress is None:
             progress_display.__exit__(None, None, None)
+    if bot_blocked and ask_cookie_browser(progress):
+        return download_audio(
+            source, song_name, artist_name, download_dir, message,
+            output_name, use_source_title, progress,
+        )
     return False
 
 
@@ -725,8 +758,15 @@ def download_video(
 
     if last_error:
         print(f"Video download error for {song_name} by {artist_name}: {last_error}")
+        if is_bot_check_error(last_error):
+            print_bot_check_hint()
         if is_http_403_error(last_error):
-            print("All retry formats failed with HTTP 403. Update with 'python -m pip install -U \"yt-dlp[default]\"' and make sure Deno is installed.")
+            print("All retry formats failed with HTTP 403. Update with 'spotistream update' and make sure Deno is installed.")
+        if is_bot_check_error(last_error) and ask_cookie_browser(progress):
+            return download_video(
+                source, song_name, artist_name, quality, download_dir,
+                None, output_name, progress,
+            )
     return False
 
 
@@ -775,6 +815,7 @@ def download_videos_from_youtube_input(query, quality='best', download_dir='vide
 
             downloaded_videos.add(video_key)
             success = download_video_entry(entry, quality, download_dir, progress)
+            pause_between_downloads(progress)
             if progress.current_status is None:
                 progress.finish_item("downloaded" if success else "failed")
 
@@ -816,6 +857,7 @@ def download_songs_from_playlist(sp, playlist_id, playlist_name, download_dir='s
             for index, (song_name, artist_name) in enumerate(songs, start=1):
                 progress.start_item(index, f"{song_name} — {artist_name}")
                 success = download_song(song_name, artist_name, download_dir, progress)
+                pause_between_downloads(progress)
                 if progress.current_status is None:
                     progress.finish_item("downloaded" if success else "failed")
     else:
@@ -869,6 +911,7 @@ def download_songs_from_youtube_playlist(playlist_url, download_dir='songs'):
             else:
                 success = download_song(song_name, artist_name, download_dir, progress)
 
+            pause_between_downloads(progress)
             if progress.current_status is None:
                 progress.finish_item("downloaded" if success else "failed")
 

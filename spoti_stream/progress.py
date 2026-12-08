@@ -1,5 +1,6 @@
 import sys
 import threading
+from contextlib import contextmanager
 
 from rich.console import Console
 from rich.progress import BarColumn, Progress, TaskProgressColumn, TextColumn
@@ -77,6 +78,18 @@ class DownloadProgress:
             self._started = False
         if self.is_playlist:
             self.print_summary()
+
+    @contextmanager
+    def paused(self):
+        """Stop the live display while the user answers a prompt."""
+        was_started = self._started
+        if was_started:
+            self.progress.stop()
+        try:
+            yield
+        finally:
+            if was_started:
+                self.progress.start()
 
     def start_item(self, index, title):
         if not self.is_playlist:
