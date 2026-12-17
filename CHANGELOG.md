@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Fixed
+
+- TXT lists now accept hyphens inside song or artist names (for example `Jay-Z`). The last ` - ` on a line separates song and artist. Blank lines are skipped.
+
 ## [1.5.0] - 2026-12-08
 
 ### Added

@@ -197,7 +197,10 @@ TXT files use one `Song Name - Artist Name` entry per line:
 ```text
 Agar Tum Saath Ho - Alka Yagnik
 Kun Faya Kun - A. R. Rahman
+Empire State of Mind - Jay-Z
 ```
+
+The last ` - ` on a line separates the song from the artist, so hyphens inside names are fine. Blank lines are skipped.
 
 ## Spotify Setup
 
