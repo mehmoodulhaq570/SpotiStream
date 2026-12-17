@@ -325,7 +325,23 @@ spoti_stream/
 - Add JSON and XLSX input formats.
 - Add persistent configuration for quality and output directories.
 - Add a download archive for reliable cross-session duplicate detection.
-- Add automated tests and continuous integration.
+- Add continuous integration.
+
+## Running Tests
+
+Run the unit tests:
+
+```bash
+python -m pytest
+```
+
+The real download tests are skipped by default. They download one song and one short video from YouTube. Run them before each release:
+
+```bash
+SPOTISTREAM_E2E=1 python -m pytest tests/test_download_e2e.py -v
+```
+
+In PowerShell, set the variable first with `$env:SPOTISTREAM_E2E = "1"`.
 
 ## Contributing
 

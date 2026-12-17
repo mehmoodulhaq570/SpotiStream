@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- Opt-in real download tests (`SPOTISTREAM_E2E=1`) for one song and one short video.
+
 ### Fixed
 
 - TXT lists now accept hyphens inside song or artist names (for example `Jay-Z`). The last ` - ` on a line separates song and artist. Blank lines are skipped.
