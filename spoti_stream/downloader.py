@@ -434,7 +434,65 @@ def get_format_max_height(video_info):
     return max(heights, default=0)
 
 
-def get_best_video_search_result(query, max_results=5):
+VIDEO_PENALTY_WORDS = (
+    'live', 'cover', 'remix', 'karaoke', 'reaction', 'instrumental',
+    'slowed', 'reverb', 'sped up', 'nightcore', '8d', 'tutorial', 'lesson',
+)
+
+
+def _has_word(text, word):
+    return re.search(rf'\b{re.escape(word)}\b', text) is not None
+
+
+def score_video_search_entry(entry, song_name, artist_name):
+    """Score a search result; higher is a better match for the requested song.
+
+    Prefers official uploads and the artist's own channel. Penalises live,
+    cover, remix and similar versions unless the user asked for that word.
+    """
+    title = (entry.get('title') or '').lower()
+    channel = (entry.get('channel') or entry.get('uploader') or '').lower()
+    requested = f"{song_name} {artist_name}".lower()
+    artist = (artist_name or '').lower().strip()
+    song = (song_name or '').lower().strip()
+
+    score = 0
+    if 'official music video' in title or 'official video' in title:
+        score += 3
+    elif 'official audio' in title or _has_word(title, 'official'):
+        score += 2
+    if artist and (artist in channel or artist.replace(' ', '') in channel.replace(' ', '')):
+        score += 2
+    if channel.endswith('vevo') or '- topic' in channel:
+        score += 2
+    if song and song in title:
+        score += 1
+    for word in VIDEO_PENALTY_WORDS:
+        asked_for = _has_word(requested, word)
+        in_title = _has_word(title, word)
+        if in_title and not asked_for:
+            score -= 5
+        elif asked_for and in_title:
+            score += 4
+        elif asked_for:
+            score -= 2
+    return score
+
+
+def pick_best_video_entry(entries, song_name=None, artist_name=None):
+    """Return the best entry. Ties keep YouTube's own ranking order."""
+    if not entries:
+        return None
+    if not song_name and not artist_name:
+        return entries[0]
+    best_index = max(
+        range(len(entries)),
+        key=lambda i: (score_video_search_entry(entries[i], song_name, artist_name), -i),
+    )
+    return entries[best_index]
+
+
+def get_best_video_search_result(query, max_results=5, song_name=None, artist_name=None):
     ydl_opts = get_ydl_extract_options(extract_flat=True)
 
     stop_event = threading.Event()
@@ -464,7 +522,7 @@ def get_best_video_search_result(query, max_results=5):
     if not entries:
         return None
 
-    best_entry = entries[0]
+    best_entry = pick_best_video_entry(entries, song_name, artist_name)
     title = best_entry.get('title', 'Unknown title')
     url = get_video_url(best_entry)
 
@@ -834,7 +892,7 @@ def download_song(song_name, artist_name, download_dir='songs', progress=None):
 
 def download_video_by_song(song_name, artist_name, quality='best', download_dir='videos'):
     query = f"{song_name} {artist_name} official music video"
-    video_url = get_best_video_search_result(query)
+    video_url = get_best_video_search_result(query, song_name=song_name, artist_name=artist_name)
     if not video_url:
         video_url = f"ytsearch1:{query}"
 

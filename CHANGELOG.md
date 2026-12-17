@@ -13,6 +13,7 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
+- Video search now prefers official uploads and the artist's channel. It skips live, cover, remix, karaoke and similar versions unless the search asks for them.
 - TXT lists now accept hyphens inside song or artist names (for example `Jay-Z`). The last ` - ` on a line separates song and artist. Blank lines are skipped.
 
 ## [1.5.0] - 2026-12-08
