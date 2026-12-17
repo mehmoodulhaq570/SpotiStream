@@ -8,9 +8,9 @@
 - Playlist downloads pause 1.5 s after each real download; `SPOTISTREAM_PAUSE` changes it.
 - Tests added: `tests/test_updater.py`, `tests/test_cookies.py`, `tests/test_downloader_hints.py`.
 - README and CHANGELOG updated for 1.5.0.
+- egg-info is no longer tracked and is in `.gitignore` (04d651d).
 
 ## Left to do
-- `spoti_stream.egg-info/PKG-INFO` shows as modified (build output). Decide whether to commit it or stop tracking it.
 - New work goes under `[Unreleased]` in CHANGELOG.
 
 ## Open questions
