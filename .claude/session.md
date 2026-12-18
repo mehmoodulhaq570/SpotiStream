@@ -12,10 +12,11 @@
 - v1.5.1 released (2026-12-18): pushed, tagged `v1.5.1`, live on PyPI. TXT lists accept hyphens in names, opt-in real download tests `SPOTISTREAM_E2E=1`, video search prefers official versions.
 - Release check used: pytest + E2E tests, `python -m build` to temp dir, `twine check`, install wheel in clean venv.
 
-- MP3 tags + cover art (f3109bd, in [Unreleased], pushed 2026-12-18, not released): yt-dlp embeds JPG thumbnail, `tag_mp3()` writes clean title/artist with mutagen. Long-dash YouTube titles now split.
+- v1.6.0 released (2026-12-18): pushed, tagged `v1.6.0`, live on PyPI. MP3 title/artist/cover art tags (f3109bd): yt-dlp embeds JPG thumbnail, `tag_mp3()` writes clean title/artist with mutagen. Long-dash YouTube titles now split.
 
 ## Left to do
 - New work goes under `[Unreleased]` in CHANGELOG.
+- Ideas list (user picks later): retry-only-failures (`failed.txt`), one-step Spotify download, parallel downloads, audio quality option, album/track tags, folder sorting, M3U, lyrics, config file, sync mode.
 - Next idea: command-line downloads without the menu (`spotistream file songs.txt`, `spotistream audio "<url>"`).
 - Later: album tag (needs `spotify_utils.py` to return album).
 - Optional: create a GitHub release page for v1.5.1 (only the tag exists).
