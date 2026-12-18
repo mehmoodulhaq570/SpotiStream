@@ -1,6 +1,6 @@
 # spoti_stream/__init__.py
 """SpotiStream package."""
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 
 
