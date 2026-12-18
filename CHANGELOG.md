@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-18
+
 ### Added
 
 - Opt-in real download tests (`SPOTISTREAM_E2E=1`) for one song and one short video.
@@ -95,7 +97,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - Renamed the package to `spoti_stream` and added the `python -m spoti_stream` entry point.
 
-[Unreleased]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/mehmoodulhaq570/SpotiStream/compare/SoptiStream-1.3...v1.4.0
 [1.3]: https://github.com/mehmoodulhaq570/SpotiStream/releases/tag/SoptiStream-1.3

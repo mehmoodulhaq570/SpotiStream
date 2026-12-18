@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-1.5.0-blue)](https://pypi.org/project/spoti-stream/)
+[![Version](https://img.shields.io/badge/version-1.5.1-blue)](https://pypi.org/project/spoti-stream/)
 [![Package](https://img.shields.io/badge/package-spoti--stream-blue)](https://pypi.org/project/spoti-stream/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE.txt)
@@ -7,7 +7,7 @@
 
 SpotiStream is an interactive Python command-line application for finding and downloading audio or video from YouTube. It can build a download list from a Spotify playlist, a YouTube URL or search, a CSV/TXT file, or manually entered song and artist names.
 
-Current release: [SpotiStream 1.5.0 on PyPI](https://pypi.org/project/spoti-stream/1.5.0/) — released December 8, 2026.
+Current release: [SpotiStream 1.5.1 on PyPI](https://pypi.org/project/spoti-stream/1.5.1/) — released December 18, 2026.
 
 > [!IMPORTANT]
 > Spotify is used only to read playlist metadata. Downloadable media is located through YouTube. Only download content when you have permission, and follow the terms and laws that apply to you.
@@ -45,7 +45,7 @@ The Python dependencies include Spotipy, yt-dlp with its EJS support, imageio-ff
 python -m pip install --upgrade spoti-stream
 ```
 
-Version 1.5.0 adds `spotistream update`, an optional browser-cookie retry for YouTube sign-in checks, and a short pause between playlist downloads. It builds on 1.4.0: the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
+Version 1.5.1 fixes TXT lists with hyphens in names (like `Jay-Z`) and makes video search prefer official uploads. Version 1.5.0 added `spotistream update`, an optional browser-cookie retry for YouTube sign-in checks, and a short pause between playlist downloads. Both build on 1.4.0: the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
 
 ### Install the latest source version
 
@@ -349,7 +349,7 @@ Bug reports and pull requests are welcome through the [GitHub repository](https:
 
 ## Changelog
 
-See the [1.5.0 release notes](CHANGELOG.md#150---2026-12-08) or the complete [CHANGELOG.md](CHANGELOG.md) for the history of notable changes.
+See the [1.5.1 release notes](CHANGELOG.md#151---2026-12-18) or the complete [CHANGELOG.md](CHANGELOG.md) for the history of notable changes.
 
 ## License
 
