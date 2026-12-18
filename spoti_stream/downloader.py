@@ -73,7 +73,7 @@ def parse_song_details_from_youtube_title(title, uploader=None):
     )
     title = re.sub(r'\s+', ' ', title).strip()
 
-    separators = [' - ', ' | ', ' : ']
+    separators = [' - ', ' – ', ' — ', ' | ', ' : ']
     for separator in separators:
         if separator in title:
             artist_name, song_name = title.split(separator, 1)
@@ -115,15 +115,64 @@ def build_ydl_options(song_name, artist_name, download_dir, output_name=None, pr
         'retries': 3,
         'fragment_retries': 3,
         'continuedl': True,
-        'postprocessors': [{
-            'key': 'FFmpegExtractAudio',
-            'preferredcodec': 'mp3',
-            'preferredquality': '192',
-        }],
+        'writethumbnail': True,
+        'postprocessors': [
+            {
+                'key': 'FFmpegExtractAudio',
+                'preferredcodec': 'mp3',
+                'preferredquality': '192',
+            },
+            # Phones and many players do not show WebP cover art, so use JPG.
+            {'key': 'FFmpegThumbnailsConvertor', 'format': 'jpg', 'when': 'before_dl'},
+            {'key': 'FFmpegMetadata', 'add_metadata': True},
+            {'key': 'EmbedThumbnail'},
+        ],
     }
     if progress:
         options['postprocessor_hooks'] = [progress.postprocessor_hook]
     return apply_cookies(options)
+
+
+def get_tag_names(song_name, artist_name, output_name=None):
+    """Pick the title and artist to write into the MP3 tags.
+
+    Returns None for a value that is unknown, so the tag from YouTube is kept.
+    """
+    if is_placeholder_title(song_name) and output_name and not is_placeholder_title(output_name):
+        song_name, artist_name = parse_song_details_from_youtube_title(output_name, artist_name)
+    title = None if is_placeholder_title(song_name) else song_name
+    artist = None if not artist_name or artist_name == 'Unknown Artist' else artist_name
+    return title, artist
+
+
+def tag_mp3(mp3_file_path, title=None, artist=None):
+    """Write title and artist into an MP3. Returns True on success, never raises."""
+    if not title and not artist:
+        return True
+    try:
+        from mutagen.id3 import ID3, ID3NoHeaderError, TIT2, TPE1
+        try:
+            tags = ID3(mp3_file_path)
+        except ID3NoHeaderError:
+            tags = ID3()
+        if title:
+            tags.setall('TIT2', [TIT2(encoding=3, text=title)])
+        if artist:
+            tags.setall('TPE1', [TPE1(encoding=3, text=artist)])
+        tags.save(mp3_file_path)
+        return True
+    except Exception as e:
+        print(f"Warning: could not write tags to {os.path.basename(mp3_file_path)}: {e}")
+        return False
+
+
+def remove_leftover_thumbnails(mp3_file_path):
+    base = os.path.splitext(mp3_file_path)[0]
+    for extension in ('jpg', 'webp', 'png'):
+        try:
+            os.remove(f"{base}.{extension}")
+        except OSError:
+            pass
 
 
 def get_video_format(quality):
@@ -698,14 +747,24 @@ def download_audio(
             if message:
                 print(message)
             ydl.download([source])
-            if progress:
-                progress.finish_item("downloaded")
-            print(f"Downloaded: {mp3_file_name}")
-            return True
+        tag_mp3(mp3_file_path, *get_tag_names(song_name, artist_name, output_name))
+        if progress:
+            progress.finish_item("downloaded")
+        print(f"Downloaded: {mp3_file_name}")
+        return True
     except KeyboardInterrupt:
         print_stopped_message()
         return False
     except yt_dlp.utils.DownloadError as e:
+        if os.path.exists(mp3_file_path):
+            # The MP3 is complete; only cover art or YouTube tags failed.
+            print(f"Warning: cover art or tags failed for {mp3_file_name}: {e}")
+            remove_leftover_thumbnails(mp3_file_path)
+            tag_mp3(mp3_file_path, *get_tag_names(song_name, artist_name, output_name))
+            if progress:
+                progress.finish_item("downloaded")
+            print(f"Downloaded: {mp3_file_name}")
+            return True
         print(f"Download error for {song_name} by {artist_name}: {e}")
         if is_bot_check_error(e):
             bot_blocked = True

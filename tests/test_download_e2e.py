@@ -33,6 +33,14 @@ def test_download_one_song(tmp_path):
     assert len(mp3s) == 1
     assert os.path.getsize(mp3s[0]) > MIN_SIZE
 
+    from mutagen.id3 import ID3
+    tags = ID3(mp3s[0])
+    assert str(tags['TIT2']) == "Imagine"
+    assert str(tags['TPE1']) == "John Lennon"
+    covers = tags.getall('APIC')
+    assert covers and covers[0].mime == 'image/jpeg' and len(covers[0].data) > 1000
+    assert os.listdir(tmp_path) == [os.path.basename(mp3s[0])], "thumbnail file left behind"
+
 
 def test_download_one_short_video(tmp_path):
     ok = downloader.download_video(

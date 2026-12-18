@@ -28,6 +28,7 @@ setup(
         "spotipy>=2.19.0",
         "yt-dlp[default]>=2026.8.19",
         "imageio-ffmpeg>=0.6.0",
+        "mutagen>=1.47.0",
         "rich>=14.2.0",
     ],
     entry_points={

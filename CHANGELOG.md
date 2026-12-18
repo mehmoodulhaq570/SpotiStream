@@ -7,6 +7,14 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- MP3 files now get the song title, artist and cover art (from the YouTube thumbnail), so music players and phones show them. If cover art fails, the MP3 is still kept.
+
+### Fixed
+
+- YouTube titles that use a long dash (– or —) between artist and song are now split correctly.
+
 ## [1.5.1] - 2026-12-18
 
 ### Added

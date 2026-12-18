@@ -226,7 +226,7 @@ Spotify authentication includes timeout safeguards for API requests. The credent
 
 ## Output Files
 
-- Audio files are written to `songs/` as MP3 files.
+- Audio files are written to `songs/` as MP3 files with title, artist and cover art tags.
 - Video files are written to `videos/`, normally as merged MP4 files.
 - Spotify playlist track lists are exported as `<playlist name>.csv` in the current directory.
 - Existing destination files are skipped rather than downloaded again.
