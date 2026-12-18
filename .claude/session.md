@@ -9,11 +9,12 @@
 - Tests added: `tests/test_updater.py`, `tests/test_cookies.py`, `tests/test_downloader_hints.py`.
 - README and CHANGELOG updated for 1.5.0.
 - egg-info is no longer tracked and is in `.gitignore` (04d651d).
-- After 1.5.0 (in [Unreleased], not pushed): TXT lists accept hyphens in names (b554cda), opt-in real download tests `SPOTISTREAM_E2E=1` (7ee9511), video search prefers official versions (a8f0152).
+- v1.5.1 released (2026-12-18): pushed, tagged `v1.5.1`, live on PyPI. TXT lists accept hyphens in names, opt-in real download tests `SPOTISTREAM_E2E=1`, video search prefers official versions.
+- Release check used: pytest + E2E tests, `python -m build` to temp dir, `twine check`, install wheel in clean venv.
 
 ## Left to do
 - New work goes under `[Unreleased]` in CHANGELOG.
-- 4 commits not pushed yet. Could release as 1.5.1 when ready.
+- Optional: create a GitHub release page for v1.5.1 (only the tag exists).
 
 ## Open questions
 - None.
