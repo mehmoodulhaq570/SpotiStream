@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- New menu option 7, "Search YouTube and pick what to download": type a search, see the top 10 results with channel and length, pick one or more (`2`, `1,3,5`, `2-4`, `m` for more), then download them as audio or video. Exit is now option 8.
+
 ### Changed
 
 - Single song download: if you leave the artist blank, the file is named from the YouTube title (for example `Hate Me by Ellie Goulding & Juice WRLD.mp3`) instead of `Hate me by .mp3`.

@@ -69,9 +69,10 @@ def main(args=None):
         print("4. Download audio from YouTube input")
         print("5. Download a video by song name")
         print("6. Download videos from YouTube input")
-        print("7. Exit from SpotiStream")
+        print("7. Search YouTube and pick what to download")
+        print("8. Exit from SpotiStream")
 
-        choice = input("Please enter 1, 2, 3, 4, 5, 6 or 7: ").strip()
+        choice = input("Please enter 1, 2, 3, 4, 5, 6, 7 or 8: ").strip()
 
         if choice == '1':
             # Authenticate Spotify credentials only when option 1 is selected
@@ -143,13 +144,17 @@ def main(args=None):
             download_videos_from_youtube_playlist(youtube_input, quality)
 
         elif choice == '7':
+            from .search_picker import run_search_picker
+            run_search_picker(ask_quality=ask_video_quality)
+
+        elif choice == '8':
             print("\n    *-------------------------------*    ")
             print("Thank you for using SpotiStream Music! Goodbye!")
             print("    *-------------------------------*    ")
             break
 
         else:
-            print("Invalid choice. Please enter 1, 2, 3, 4, 5, 6 or 7.")
+            print("Invalid choice. Please enter 1, 2, 3, 4, 5, 6, 7 or 8.")
 
         if input("Do you want to continue? (y/n): ").strip().lower() != 'y':
             print("\n    *-------------------------------*    ")

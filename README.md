@@ -151,7 +151,8 @@ Running SpotiStream without a command presents seven choices:
 4. **Download audio from YouTube input** — accept a video, playlist, channel, URL, or search query and save MP3 audio.
 5. **Download a video by song name** — search using a song and artist, then select the desired quality.
 6. **Download videos from YouTube input** — accept a video, playlist, channel, URL, or search query and select the desired quality.
-7. **Exit from SpotiStream**.
+7. **Search YouTube and pick what to download** — type a search, see the top 10 results with channel and length, pick one or more (`2`, `1,3,5`, `2-4`, `m` for more), then choose audio or video. Files are named with the YouTube title you picked.
+8. **Exit from SpotiStream**.
 
 ## Download Progress
 
