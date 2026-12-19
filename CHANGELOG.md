@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-19
+
 ### Added
 
 - New menu option 7, "Search YouTube and pick what to download": type a search, see the top 10 results with channel and length, pick one or more (`2`, `1,3,5`, `2-4`, `m` for more), then download them as audio or video. Exit is now option 8.
@@ -115,7 +117,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - Renamed the package to `spoti_stream` and added the `python -m spoti_stream` entry point.
 
-[Unreleased]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/mehmoodulhaq570/SpotiStream/compare/v1.4.0...v1.5.0

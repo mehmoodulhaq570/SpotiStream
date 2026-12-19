@@ -45,7 +45,7 @@ The Python dependencies include Spotipy, yt-dlp with its EJS support, imageio-ff
 python -m pip install --upgrade spoti-stream
 ```
 
-Version 1.5.1 fixes TXT lists with hyphens in names (like `Jay-Z`) and makes video search prefer official uploads. Version 1.5.0 added `spotistream update`, an optional browser-cookie retry for YouTube sign-in checks, and a short pause between playlist downloads. Both build on 1.4.0: the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
+Version 1.7.0 adds a menu option to search YouTube and pick which results to download, and names single-song downloads from the YouTube title when you leave the artist blank. Version 1.6.0 added title, artist and cover art tags to MP3s. Version 1.5.1 fixes TXT lists with hyphens in names (like `Jay-Z`) and makes video search prefer official uploads. Version 1.5.0 added `spotistream update`, an optional browser-cookie retry for YouTube sign-in checks, and a short pause between playlist downloads. Both build on 1.4.0: the `spotistream` command, system doctor, Rich download progress, playlist summaries, expanded video quality selection, and updated YouTube challenge support.
 
 ### Install the latest source version
 
