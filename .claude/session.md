@@ -13,8 +13,9 @@
 - Release check used: pytest + E2E tests, `python -m build` to temp dir, `twine check`, install wheel in clean venv.
 
 - v1.6.0 released (2026-12-18): pushed, tagged `v1.6.0`, live on PyPI. MP3 title/artist/cover art tags (f3109bd): yt-dlp embeds JPG thumbnail, `tag_mp3()` writes clean title/artist with mutagen. Long-dash YouTube titles now split.
-- Blank artist in single song download now names the file from the YouTube title (unreleased).
-- Menu option 7 "Search YouTube and pick what to download" (`spoti_stream/search_picker.py`): top 10 results, pick `2`/`1,3,5`/`2-4`, `m` for more, audio or video. Files named with the exact YouTube title. Exit moved to 8 (unreleased).
+- Blank artist in single song download now names the file from the YouTube title (in v1.7.0).
+- Menu option 7 "Search YouTube and pick what to download" (`spoti_stream/search_picker.py`): top 10 results, pick `2`/`1,3,5`/`2-4`, `m` for more, audio or video. Files named with the exact YouTube title. Exit moved to 8 (in v1.7.0).
+- v1.7.0 released (2026-12-19): pushed, tagged `v1.7.0`, live on PyPI. Contains the two items above. Video picker download not yet tested live.
 
 ## Left to do
 - New work goes under `[Unreleased]` in CHANGELOG.
