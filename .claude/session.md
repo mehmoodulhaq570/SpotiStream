@@ -13,6 +13,7 @@
 - Release check used: pytest + E2E tests, `python -m build` to temp dir, `twine check`, install wheel in clean venv.
 
 - v1.6.0 released (2026-12-18): pushed, tagged `v1.6.0`, live on PyPI. MP3 title/artist/cover art tags (f3109bd): yt-dlp embeds JPG thumbnail, `tag_mp3()` writes clean title/artist with mutagen. Long-dash YouTube titles now split.
+- Blank artist in single song download now names the file from the YouTube title (unreleased).
 
 ## Left to do
 - New work goes under `[Unreleased]` in CHANGELOG.

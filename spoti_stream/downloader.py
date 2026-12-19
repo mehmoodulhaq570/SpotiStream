@@ -23,6 +23,8 @@ def sanitize_filename(filename):
 def get_output_basename(song_name, artist_name=None, output_name=None):
     if output_name:
         return sanitize_filename(output_name)
+    if not artist_name:
+        return sanitize_filename(song_name)
     return sanitize_filename(f"{song_name} by {artist_name}")
 
 
@@ -937,10 +939,24 @@ def download_videos_from_youtube_input(query, quality='best', download_dir='vide
                 progress.finish_item("downloaded" if success else "failed")
 
 
+def resolve_song_from_source(source, song_name):
+    """Use the YouTube title to fill in the song and artist when no artist was given."""
+    source_title = get_source_title(source)
+    if is_placeholder_title(source_title):
+        return song_name, ''
+    found_song, found_artist = parse_song_details_from_youtube_title(source_title)
+    if found_artist == 'Unknown Artist':
+        return found_song, ''
+    return found_song, found_artist
+
+
 def download_song(song_name, artist_name, download_dir='songs', progress=None):
-    query = f"{song_name} {artist_name} audio"
+    query = re.sub(r'\s+', ' ', f"{song_name} {artist_name} audio").strip()
+    source = f"ytsearch1:{query}"
+    if not artist_name:
+        song_name, artist_name = resolve_song_from_source(source, song_name)
     return download_audio(
-        f"ytsearch1:{query}",
+        source,
         song_name,
         artist_name,
         download_dir,

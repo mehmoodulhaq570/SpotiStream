@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Changed
+
+- Single song download: if you leave the artist blank, the file is named from the YouTube title (for example `Hate Me by Ellie Goulding & Juice WRLD.mp3`) instead of `Hate me by .mp3`.
+
 ## [1.6.0] - 2026-12-18
 
 ### Added
